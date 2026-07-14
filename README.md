@@ -39,26 +39,6 @@ house-price-app/
 4. **Frontend** — a static page that posts your inputs to the backend and
    displays the estimate.
 
-## Running it locally
-
-```bash
-pip install -r requirements.txt
-
-# 1. generate the dataset (only needed once, or to regenerate)
-python3 data/generate_data.py
-
-# 2. train the model
-python3 model/train_model.py
-
-# 3. start the API
-python3 backend/app.py
-# -> running at http://localhost:5000
-
-# 4. open the frontend
-# just open frontend/index.html in your browser
-```
-
-## Current model performance
 
 Trained on an 80/20 split of the generated dataset:
 
