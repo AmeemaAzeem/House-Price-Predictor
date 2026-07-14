@@ -58,7 +58,8 @@ location_score, condition_score, price`
 Then re-run `model/train_model.py` to retrain on it.
 
 ## Notes
-
+Deployed here:
+https://ameemaazeem.github.io/House-Price-Predictor/
 - This is a demo-grade model meant to show the full pipeline (data → train →
   serve → UI), not a production valuation tool.
 - CORS is enabled on the backend so the static frontend can call it from a
