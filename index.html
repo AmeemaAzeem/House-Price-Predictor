@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House Price Estimator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">Automated Valuation Model · Rev 1.0</span>
+  <h1>What is this house<br>actually worth?</h1>
+  <p class="sub">Enter the specs below. A regression model trained on comparable
+    sales estimates a price the same way an appraiser reads a spec sheet.</p>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="panel-title">Property Specification</div>
+      <form id="predict-form">
+        <div class="field-row">
+          <div class="field">
+            <label>Square footage <span class="unit">sqft</span></label>
+            <input type="number" id="sqft" value="1800" min="300" max="10000" required>
+          </div>
+          <div class="field">
+            <label>Lot size <span class="unit">sqft</span></label>
+            <input type="number" id="lot_size" value="5000" min="500" max="50000" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Bedrooms</label>
+            <input type="number" id="bedrooms" value="3" min="1" max="10" required>
+          </div>
+          <div class="field">
+            <label>Bathrooms</label>
+            <input type="number" id="bathrooms" value="2" min="1" max="8" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Age <span class="unit">years</span></label>
+            <input type="number" id="age_years" value="15" min="0" max="150" required>
+          </div>
+          <div class="field">
+            <label>Garage spaces</label>
+            <input type="number" id="garage_spaces" value="2" min="0" max="5" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Location score <span class="unit">1–10</span></label>
+            <input type="number" id="location_score" value="6" min="1" max="10" step="0.1" required>
+          </div>
+          <div class="field">
+            <label>Condition score <span class="unit">1–10</span></label>
+            <input type="number" id="condition_score" value="6" min="1" max="10" step="0.1" required>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Estimate value</button>
+        <div id="error" class="error-box" style="display:none;"></div>
+      </form>
+    </div>
+
+    <div class="panel result-panel" id="result-panel">
+      <svg class="house-svg" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+        <polygon class="house-line house-fill" points="60,120 150,55 240,120 240,190 60,190" />
+        <polyline class="house-line" points="60,120 150,55 240,120" />
+        <rect class="house-line" x="130" y="140" width="40" height="50" fill="none"/>
+        <rect class="house-line" x="80" y="140" width="30" height="30" fill="none"/>
+        <rect class="house-line" x="190" y="140" width="30" height="30" fill="none"/>
+        <line class="dim-line" x1="60" y1="205" x2="240" y2="205" />
+        <line class="dim-line" x1="60" y1="198" x2="60" y2="212" />
+        <line class="dim-line" x1="240" y1="198" x2="240" y2="212" />
+      </svg>
+      <div id="result-content">
+        <p class="empty-state">— · awaiting specification · —<br>fill in the form and estimate value</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note">
+    Model: linear regression trained on 3,000 comparable-sale records · R² ≈ 0.97 on held-out test data.
+    Estimates are directional, not appraisals.
+  </p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

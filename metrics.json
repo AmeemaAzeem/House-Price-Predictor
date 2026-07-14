@@ -1,0 +1,25 @@
+{
+  "best_model": "linear_regression",
+  "features": [
+    "sqft",
+    "bedrooms",
+    "bathrooms",
+    "age_years",
+    "lot_size",
+    "garage_spaces",
+    "location_score",
+    "condition_score"
+  ],
+  "results": {
+    "linear_regression": {
+      "r2": 0.9692,
+      "mae": 16846.01,
+      "rmse": 21074.48
+    },
+    "random_forest": {
+      "r2": 0.9476,
+      "mae": 21755.76,
+      "rmse": 27504.23
+    }
+  }
+}
